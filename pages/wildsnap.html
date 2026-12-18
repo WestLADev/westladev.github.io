@@ -31,10 +31,10 @@
       <a class="back-link" href="/#projects"><i data-icon="back"></i>All projects</a>
       <span class="eyebrow">Project · 2022</span>
       <h1>WildSnap</h1>
-      <p class="lede">A personal gallery to showcase my mediocre photography of the plants and animals I find in my local area and on my travels.</p>
+      <p class="lede">A personal field guide to the plants and animals I photograph around home and on my travels, styled like a Pokédex.</p>
       <div class="article-meta">
         <span class="badge badge-live">Live</span>
-        <ul class="tags"><li class="tag">React</li><li class="tag">JSON</li><li class="tag">AWS Amplify</li><li class="tag">GitHub Pages</li></ul>
+        <ul class="tags"><li class="tag">React</li><li class="tag">JSON</li><li class="tag">AWS Amplify</li><li class="tag">S3</li><li class="tag">DynamoDB</li><li class="tag">GitHub Pages</li></ul>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="https://wildsnap.westla.dev" rel="noopener"><i data-icon="external"></i>Visit WildSnap</a>
@@ -43,47 +43,50 @@
 
     <article class="article">
       <div class="container prose">
-        <p>This idea was conceived in the Spring of 2022. Southern California was on the receiving in of a much needed rain storm and the next day the flowers were going crazy. It was my first springtime flower show in the place I had just moved to and I had to take some photos to show everyone at work. It would also put my neglected DSLR back to work. After poring through the photos I realized they were merely subpar to mediocre. They did a better job of clinically cataloguing the diversity than showcasing the beauty.</p>
-        <p>Although there was something compelling about having my own little catalogue of all the plants and flowers in my yard. I soon extended that to included the lizards, centipedes, and fish on the property. It wasn't much to look at, but it was fun and reminded me of collecting Pokemon. I thought it might be a lot more fun to share the photos as if they were an encyclopedic collection, much like the Pokedex from a well loved JRPG.</p>
-        <p>I hastily sketched up a UI and wrote some goals:</p>
+        <h2>How it started</h2>
+        <p>WildSnap started in the spring of 2022. Southern California had just gotten a much-needed rainstorm, and the next day the flowers went wild. It was my first spring in a new place, so I dusted off my neglected DSLR to take some photos to show everyone at work. Looking through them afterward, I realized they were mediocre at best: they did a better job of clinically cataloguing the diversity than of showing off the beauty.</p>
+        <p>Still, there was something compelling about having my own little catalogue of every plant and flower in my yard. I soon added the lizards, centipedes, and fish on the property. It wasn't much to look at, but it was fun, and it reminded me of collecting Pokémon. Sharing the photos as an encyclopedic collection, like the Pokédex from a well-loved JRPG, seemed a lot more fun than a plain album.</p>
+        <p>I sketched out a UI and wrote down some goals:</p>
         <figure>
           <img src="https://i.imgur.com/14nWiFA.jpg" alt="Hand-drawn sketch of the WildSnap interface and goals" loading="lazy">
           <figcaption>The original sketch.</figcaption>
         </figure>
-        <p>The more I wrote the more I realized this would also be an excellent time to put some of the skills from my day job to work. I hacked together a React UI, uploaded some basic images on Imgur, added a JSON to hold all the data, and hosted it all on Githubs free hosting option. I added a familiar looking font and logos to make the tool reminiscent of the pokedex and voila, WildSnap was complete.</p>
+        <p>The more I wrote, the more I realized this was a good excuse to put some of my day-job skills to work. I hacked together a React UI, uploaded the photos to Imgur, kept all the data in a JSON file, and hosted everything for free on GitHub Pages. A familiar-looking font and logo made it feel like a Pokédex, and WildSnap was done.</p>
 
+        <h2>Version 2</h2>
         <div class="media-row">
           <figure><img src="https://i.imgur.com/ILXgnF9.png" alt="WildSnap running on a phone" loading="lazy"></figure>
           <div>
-            <p>I showed my coworkers, we all thought it was neat and that was the end of it. But a few weeks later i realized I missed some flowers and wildlife and couldn't resist improving this little project further.</p>
+            <p>I showed my coworkers, we all thought it was neat, and that was the end of it. Until a few weeks later, when I realized I'd missed some flowers and wildlife and couldn't resist improving it:</p>
             <ul>
-              <li>I started expanding the JSON with more data.</li>
-              <li>I realized the color scheme should probably be improved.</li>
-              <li>I also realized some plants and creatures are seasonal and I colid add a few older ones from my phone galleries.</li>
-              <li>Then I thought, I should probably rate the quality of these pictures so i can filter out the less impressive ones when I want to show off.</li>
-              <li>Then the number off "snaps" as i had begun to call them was so numerous I felt the need to asychronously load them onto the page.</li>
-              <li>Adding to the JSON manually was tedious, so i added a menu item for uploading new requests (but haven't connected it to anything yet)</li>
+              <li>Expanded the JSON with more data.</li>
+              <li>Improved the color scheme.</li>
+              <li>Added seasonal plants and creatures from older photos in my phone gallery.</li>
+              <li>Rated each photo's quality so I could filter out the weaker ones when showing off.</li>
+              <li>Loaded "snaps," as I'd started calling them, asynchronously once there were too many to load at once.</li>
+              <li>Added a menu item for submitting new snaps, since editing the JSON by hand was tedious. (It's connected now, though still a bit buggy.)</li>
             </ul>
-            <p>This quickly became a multiphase project that is still in progress. But its fun and reminded me of why I love my job.</p>
+            <p>It quickly turned into a multi-phase project, and it reminded me why I love my job.</p>
           </div>
         </div>
 
-        <h2>Update – June 2022</h2>
-        <p>Updating the JSON containing all the data for the site then redeploying the whole site is fine when its infrequent changes and merely meant for display. However i wanted to be able to manipulate the data through the frontend. But that means a real database, real user security, an API, and lots of other bits and bobs to connect it all together. Luckily Amazon Amplify provides most of that for me.</p>
-        <p>Understanding the page life cycle was the hardest part considering i'm not a UI programmer. Implementing the authentication and authorization was a nightmare because I didn't even fully understand when any given data i needed was available. After banging my head against the wall for a few hours I went back to basics and put <code>console.log(text)</code> practically everywhere with the state/props and suddenly all was clear. This hardship had way more to do with my inexperience with UI than with AWS resources.</p>
-        <p>Rather than explaining the agonizing troubleshooting and days of expirementing, I've made a visio document showing the conversion in architecture.</p>
+        <h2>Moving to AWS Amplify</h2>
+        <p class="post-date">June 2022</p>
+        <p>Editing the JSON and redeploying the whole site is fine for occasional, display-only changes. But I wanted to edit data from the front end, and that means a real database, real user security, an API, and plenty of glue to connect it all. AWS Amplify provides most of that out of the box.</p>
+        <p>The hardest part was understanding the page life cycle, since I'm not a UI developer. Authentication and authorization were a nightmare because I didn't fully understand when the data I needed would be available. After banging my head against the wall for a few hours, I went back to basics and put <code>console.log()</code> practically everywhere state and props changed, and suddenly it all made sense. The struggle had much more to do with my inexperience in UI than with AWS.</p>
+        <p>Rather than recount days of troubleshooting and experimenting, here's how the architecture changed:</p>
         <div class="gallery">
           <figure>
-            <img src="/assets/img/ws/arch1.png" alt="Architecture before: static JSON and Imgur on a paid web host" loading="lazy">
+            <img src="/assets/img/ws/arch1.png" alt="Architecture before: React app with JSON data and Imgur images on GitHub Pages" loading="lazy">
             <figcaption>Before</figcaption>
           </figure>
           <figure>
-            <img src="/assets/img/ws/arch2.png" alt="Architecture after: AWS Amplify backend with GitHub Pages frontend" loading="lazy">
+            <img src="/assets/img/ws/arch2.png" alt="Architecture after: AWS Amplify with Cognito, GraphQL API, and DynamoDB" loading="lazy">
             <figcaption>After</figcaption>
           </figure>
         </div>
-        <p>The best part of switching over to AWS was that now i could use the Github Free hosting instead of paying my current web host for my main site. Saved a cool $10 a month. Oh joy. I'm pretty sure that doesn't even cover a Netflix subscription these days.</p>
-        <p>Even after all these advances, there is still lots to do - image uploading to S3, linking coordinates to google maps, and individualized user uploads.</p>
+        <p>The best part of moving to AWS: I could host this main site on GitHub Pages for free instead of paying my web host, a savings of a cool $10 a month. I'm pretty sure that doesn't even cover Netflix these days.</p>
+        <p>Since then I've added image uploads to S3, and new snaps submitted through the app now save all the way through, if a little buggily. Still on the list: linking coordinates to Google Maps and per-user uploads.</p>
 
         <div class="article-end">
           <a class="back-link" href="/#projects"><i data-icon="back"></i>All projects</a>

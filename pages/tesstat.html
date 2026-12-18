@@ -31,7 +31,7 @@
       <a class="back-link" href="/#projects"><i data-icon="back"></i>All projects</a>
       <span class="eyebrow">Project · Retired 2022</span>
       <h1>Tesla custom statistics app</h1>
-      <p class="lede">A self-hosted trip and charging tracker that polled the Tesla API every minute and wrote it all to Azure SQL.</p>
+      <p class="lede">A self-hosted trip and charging tracker that polled the Tesla API every minute and stored the history in Azure SQL.</p>
       <div class="article-meta">
         <span class="badge">Retired</span>
         <ul class="tags"><li class="tag">Blazor</li><li class="tag">PowerShell Core</li><li class="tag">Azure SQL</li><li class="tag">Raspberry Pi</li><li class="tag">cron</li></ul>
@@ -42,23 +42,24 @@
       <div class="container prose">
         <div class="gallery">
           <figure><img src="/assets/img/tesla/tes1.png" alt="TesStats dashboard" loading="lazy"></figure>
-          <figure><img src="/assets/img/tesla/tes2.png" alt="TesStats charging history" loading="lazy"></figure>
-          <figure><img src="/assets/img/tesla/tes3.png" alt="TesStats trip view" loading="lazy"></figure>
+          <figure><img src="/assets/img/tesla/tes2.png" alt="TesStats home charge sessions with kWh and cost totals" loading="lazy"></figure>
+          <figure><img src="/assets/img/tesla/tes3.png" alt="TesStats Supercharger sessions" loading="lazy"></figure>
         </div>
-        <p>I had quite the adventure making this little app. Originally i just didn't feel like paying for any of the number of trakcing/history apps and figured i'd write it myself.</p>
-        <p>Also my roommates kinda wanted me to deduct my charging costs reliably from monthly electric bills. (yes HCOL means even tesla drivers have rooommates)</p>
-        <p>I thought this would also be a great oppurtunity to test out making a blazor app becauswe i was impressed by what i saw at 2019 MS Ignite.</p>
-        <p>I got to learn more about Rest APIs and proper authentication, linux/cron/test out powershell core and their quirks.</p>
-        <p>This whole thing started out to test out raspbian and learn some linux instead of running this on my home pc. I ended up learning cron and getting powershell core and sql libraries workingn on my little device.</p>
-        <p>Then to practice my cloud skills i moved this process to a VM in azure.</p>
-        <p>But as of 9/15/2021 or somewhere thereabouts it stopped working because tesla started blocking cloud providers, they probably want to profit on this kind of thing themselves.</p>
-        <p>So i modified my little daemon to go from 2 min to 1 min constant polling (for better granularity) and now no tokens or any data is stored, everything just pulls from the DB, gets credentials/etc and then does the api calls all locally at my house then writes it all back to azure sql DB.</p>
-        <p>This decoupling makes it much easier to move around the tracking daemon in the future.</p>
+
+        <h2>Why I built it</h2>
+        <p>I had quite the adventure making this little app. I didn't feel like paying for one of the many Tesla tracking and history apps, so I figured I'd write my own. My roommates also wanted a reliable way to deduct my charging costs from the monthly electric bill. (Yes, in a high-cost-of-living city even Tesla drivers have roommates.)</p>
+        <p>It was also a good excuse to try Blazor, which had impressed me at Microsoft Ignite 2019, and to learn more about REST APIs, proper authentication, Linux, cron, and the quirks of PowerShell Core.</p>
+
+        <h2>How it worked</h2>
+        <p>The project started as a way to try Raspbian and learn some Linux instead of running everything on my home PC. I ended up learning cron and getting PowerShell Core and the SQL libraries working on my little Raspberry Pi. To practice my cloud skills, I then moved the process to a VM in Azure.</p>
+        <p>Around September 15, 2021, it stopped working: Tesla started blocking requests from cloud providers, probably so it could profit from this kind of thing itself. So I moved the polling daemon back home and changed it from every two minutes to every minute for better granularity. The daemon no longer stores any tokens or data. It pulls credentials from the database, makes the API calls locally from my house, and writes everything back to Azure SQL. That decoupling makes it much easier to move the daemon around in the future.</p>
+
         <div class="note">
           <div class="note-title">Update · Aug 5, 2022</div>
-          <p>My lease has ended and instead of buying another Tesla right away I'm going to go back to motorcycles for a little while. This was the greatest car I've ever owned and I'll be getting another shortly, especially since the tax EV tax credit has returned.</p>
-          <p>Meanwhile this app is no longer needed. I'll add some photos of the little web app for posterity and shut off the Azure resources. It was fun while it lasted.</p>
+          <p>My lease ended, and instead of buying another Tesla right away I'm going back to motorcycles for a while. This was the best car I've ever owned, and I'll get another soon, especially now that the EV tax credit is back.</p>
+          <p>In the meantime the app isn't needed, so I'm keeping these screenshots for posterity and shutting off the Azure resources. It was fun while it lasted.</p>
         </div>
+
         <div class="article-end">
           <a class="back-link" href="/#projects"><i data-icon="back"></i>All projects</a>
         </div>
