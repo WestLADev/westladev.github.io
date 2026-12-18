@@ -1,256 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8" />
-  <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
-  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <title>
-    WestLA Dev - Local Innovation
-  </title>
-  <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
-  <!--     Fonts and icons     -->
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
-  <!-- CSS Files -->
-  <link href="../assets/css/material-kit.css?v=2.0.7" rel="stylesheet" />
-  <!-- CSS Just for demo purpose, don't include it in your project -->
-  <link href="../assets/demo/demo.css" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced SendGrid tracking · Gabriel Hall · westla.dev</title>
+  <meta name="description" content="Building full email send history, resends, and read receipts on top of SendGrid with SQL Server, PowerShell, and Azure Functions.">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://www.westla.dev/pages/sendgrid.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Advanced SendGrid tracking · westla.dev">
+  <meta property="og:description" content="Building full email send history, resends, and read receipts on top of SendGrid with SQL Server, PowerShell, and Azure Functions.">
+  <meta property="og:url" content="https://www.westla.dev/pages/sendgrid.html">
+  <meta property="og:image" content="https://www.westla.dev/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <script src="/assets/site/site.js"></script>
 </head>
+<body>
+  <site-header></site-header>
 
-<body class="profile-page sidebar-collapse">
-  <nav class="navbar navbar-transparent navbar-color-on-scroll fixed-top navbar-expand-lg" color-on-scroll="100" id="sectionsNav">
-    <div class="container">
-      <div class="navbar-translate">
-        <a class="navbar-brand" href="../index.html">
-          WestLA Dev </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-          <span class="navbar-toggler-icon"></span>
-        </button>
+  <main id="main">
+    <header class="page-head container narrow">
+      <a class="back-link" href="/pages/blog.html"><i data-icon="back"></i>All writing</a>
+      <span class="eyebrow">Notes · Azure</span>
+      <h1>Advanced SendGrid tracking</h1>
+      <p class="lede">Send history, resends, and read receipts on top of SendGrid using a SQL mail queue and an Azure Function listener.</p>
+      <div class="article-meta">
+        <ul class="tags"><li class="tag">SendGrid</li><li class="tag">SQL Server</li><li class="tag">PowerShell</li><li class="tag">Azure Functions</li></ul>
       </div>
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav ml-auto">
+    </header>
 
-          <li class="dropdown nav-item">
-            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
-              <i class="material-icons">person_outline</i> About Me
-            </a>
-            <div class="dropdown-menu dropdown-with-icons">
-              <a href="./me.html" class="dropdown-item">
-                <i class="material-icons">person</i> Bio
-              </a>
-              <a href="./blog.html" class="dropdown-item">
-                <i class="material-icons">book</i> Blog
-              </a>
-            </div>
-          </li>
-
-          <li class="dropdown nav-item">
-            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
-              <i class="material-icons">apps</i> Services
-            </a>
-            <div class="dropdown-menu dropdown-with-icons">
-              <a href="./cloud.html" class="dropdown-item">
-                <i class="material-icons">cloud</i> Cloud Services
-              </a>
-              <a href="./bi.html" class="dropdown-item">
-                <i class="material-icons">light</i> Business Intelligence
-              </a>
-              <a href="./integration.html" class="dropdown-item">
-                <i class="material-icons">memory</i> Systems Integration
-              </a>
-            </div>
-          </li>
-
-          <li class="dropdown nav-item">
-            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
-              <i class="material-icons">science</i> Projects
-            </a>
-            <div class="dropdown-menu dropdown-with-icons">
-              <a href="./wildsnap.html" class="dropdown-item">
-                <i class="material-icons">
-                  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24"><path fill="#333333" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4C7.92,4 4.55,7.05 4.06,11H8.13C8.57,9.27 10.14,8 12,8C13.86,8 15.43,9.27 15.87,11H19.94C19.45,7.05 16.08,4 12,4M12,20C16.08,20 19.45,16.95 19.94,13H15.87C15.43,14.73 13.86,16 12,16C10.14,16 8.57,14.73 8.13,13H4.06C4.55,16.95 7.92,20 12,20M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z"></path></svg>  
-                </i> Wild Snap
-              </a>
-              <a href="./raspberrypi.html" class="dropdown-item">
-                <i class="material-icons">memory</i> RaspberryPi
-              </a>
-              <a href="./kanjiji.html" class="dropdown-item">
-                <i class="material-icons">translate</i> Kanjiji
-              </a>
-              <a href="./tesstat.html" class="dropdown-item">
-                <i class="material-icons">drive_eta</i> Tesla Tracking
-              </a>
-              <a href="./ucrp.html" class="dropdown-item">
-                <i class="material-icons">attach_money</i> Retirement Calculator
-              </a>
-              <div class="dropdown-item">
-                <i class="material-icons">connect_without_contact</i> <div class="strikethrough">Mastodon</div>
-              </div>
-              <div class="dropdown-item">
-                <i class="material-icons">mail</i> <div class="strikethrough">ClassicMail</div>
-              </div>
-            </div>
-          </li>
-
-          <li class="dropdown nav-item">
-            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
-              <i class="material-icons">school</i> Learning
-            </a>
-            <div class="dropdown-menu dropdown-with-icons">
-              <a href="./access_tutorial.html" class="dropdown-item">
-                <i class="material-icons">font_download</i> Access Tutorials
-              </a>
-              <a href="./sendgrid.html" class="dropdown-item">
-                <i class="material-icons">forward_to_inbox</i> Advanced SendGrid Tracking
-              </a>
-            </div>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" rel="tooltip" title="" data-placement="bottom" href="./social_media.html" target="_blank" data-original-title="Follow on Twitter" rel="nofollow">
-              <i class="fa fa-twitter"></i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" rel="tooltip" title="" data-placement="bottom" href="./social_media.html" target="_blank" data-original-title="Like on Facebook" rel="nofollow">
-              <i class="fa fa-facebook-square"></i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" rel="tooltip" title="" data-placement="bottom" href="./social_media.html" target="_blank" data-original-title="Follow on Instagram" rel="nofollow">
-              <i class="fa fa-instagram"></i>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" rel="tooltip" title="" data-placement="bottom" href="https://www.linkedin.com/in/gabriel-melchisedec-hall-73825b58/" target="_blank" data-original-title="Message me on LinkedIn" rel="nofollow">
-              <img src="../assets/ico/linkedin24l.png">
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <div class="page-header header-filter" data-parallax="true" style="background-image: url('../assets/img/wla.jpg');">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-8 ml-auto mr-auto">
-          <div class="brand">
-            <h1 style="font-weight: 600;">Azure SendGrid</h1>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN CONTENT -->
-  <div class="main main-raised">
-    <div class="section">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-8 mx-auto">
-            <!--<h2>Landing</h2>-->
-            <h4><a href="https://sendgrid.com/"><u>SendGrid</u></a> is pretty great. With just a few clicks you can essentially create an SMTP email sending server as a service. 
-              <br><br>As great as that is, my work requirements demanded the need for send history, resending emails, and read receipts. Luckily SendGrid has all of this but doesn't keep the history forever. Further, it isn't in the most usable format for data analytics.
-              <br><br>Thats where some other really great Azure services come in handy. 
-              <br><br><ul>
-                <li>First I set up a SQL Server DB as a mail queue. This contains both the emails, their send variables, and attachments. </li>
-                <li>Second I set up a powershell script run by a SQL Agent to send the messages via sendgrid</li>
-                <li>Third I created an Azure Function as a listener for events that SendGrid fires off. Whenever I get one of these events I write it back to the SQL server in a history table.</li>
-                <li>I'd like to add a UI on top that has single click resending options and even the ability to edit emails waiting in the queue that will send on a future date.</li>
-                <li>It would also be nice to have a toggle switch to hold back and then later release emails to be sent after review by a Business Analyst</li>
-              </ul>              
-              <br>I created this to make troubleshooting emails easier. It ended up becoming one of my most valuable tools. Too often business users would ask why they didn't get some particular email or why someone wasn't CC'd. With this, not only did I now have a complete history, I could get the exact return from the receiving server in the case that the email was actually rejected. This actually led to me adding all sorts of email domain verification to prevent getting rejected by spam filters. But thats another story.   
-            </h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Classic Modal -->
-  <div class="modal fade" id="myModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Modal title</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <i class="material-icons">clear</i>
-          </button>
-        </div>
-        <div class="modal-body">
-          <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.
-          </p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-link">Nice Button</button>
-          <button type="button" class="btn btn-danger btn-link" data-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!--  End Modal -->
-  
-  <footer class="footer footer-default">
-    <div class="container">
-      <nav class="float-left">
+    <article class="article">
+      <div class="container prose">
+        <p><a href="https://sendgrid.com/" rel="noopener">SendGrid</a> is pretty great. With just a few clicks you can essentially create an SMTP email sending server as a service.</p>
+        <p>As great as that is, my work requirements demanded the need for send history, resending emails, and read receipts. Luckily SendGrid has all of this but doesn't keep the history forever. Further, it isn't in the most usable format for data analytics.</p>
+        <p>Thats where some other really great Azure services come in handy.</p>
         <ul>
-          <li>
-            <a href="./me.html">
-              About Us
-            </a>
-          </li>
-          <li>
-            <a href="./blog.html">
-              Blog
-            </a>
-          </li>
+          <li>First I set up a SQL Server DB as a mail queue. This contains both the emails, their send variables, and attachments.</li>
+          <li>Second I set up a powershell script run by a SQL Agent to send the messages via sendgrid.</li>
+          <li>Third I created an Azure Function as a listener for events that SendGrid fires off. Whenever I get one of these events I write it back to the SQL server in a history table.</li>
+          <li>I'd like to add a UI on top that has single click resending options and even the ability to edit emails waiting in the queue that will send on a future date.</li>
+          <li>It would also be nice to have a toggle switch to hold back and then later release emails to be sent after review by a Business Analyst.</li>
         </ul>
-      </nav>
-      <div class="copyright float-right">
-        &copy;
-        <script>
-          document.write(new Date().getFullYear())
-        </script>, made with <i class="material-icons">favorite</i> by
-        <a href="./me.html" target="_blank">Gabriel Hall</a> for fun.
+        <p>I created this to make troubleshooting emails easier. It ended up becoming one of my most valuable tools. Too often business users would ask why they didn't get some particular email or why someone wasn't CC'd. With this, not only did I now have a complete history, I could get the exact return from the receiving server in the case that the email was actually rejected. This actually led to me adding all sorts of email domain verification to prevent getting rejected by spam filters. But thats another story.</p>
+        <div class="article-end">
+          <a class="back-link" href="/pages/blog.html"><i data-icon="back"></i>All writing</a>
+        </div>
       </div>
-    </div>
-  </footer>
-  <!--   Core JS Files   -->
-  <script src="../assets/js/core/jquery.min.js" type="text/javascript"></script>
-  <script src="../assets/js/core/popper.min.js" type="text/javascript"></script>
-  <script src="../assets/js/core/bootstrap-material-design.min.js" type="text/javascript"></script>
-  <script src="../assets/js/plugins/moment.min.js"></script>
-  <!--	Plugin for the Datepicker, full documentation here: https://github.com/Eonasdan/bootstrap-datetimepicker -->
-  <script src="../assets/js/plugins/bootstrap-datetimepicker.js" type="text/javascript"></script>
-  <!--  Plugin for the Sliders, full documentation here: http://refreshless.com/nouislider/ -->
-  <script src="../assets/js/plugins/nouislider.min.js" type="text/javascript"></script>
-  <!--  Google Maps Plugin    -->
-  <!-- Control Center for Material Kit: parallax effects, scripts for the example pages etc -->
-  <script src="../assets/js/material-kit.js?v=2.0.7" type="text/javascript"></script>
-  <script>
-    $(document).ready(function() {
-      //init DateTimePickers
-      materialKit.initFormExtendedDatetimepickers();
+    </article>
+  </main>
 
-      // Sliders Init
-      materialKit.initSliders();
-    });
-
-
-    function scrollToDownload() {
-      if ($('.section-download').length != 0) {
-        $("html, body").animate({
-          scrollTop: $('.section-download').offset().top
-        }, 1000);
-      }
-    }
-  </script>
+  <site-footer></site-footer>
 </body>
-
 </html>
