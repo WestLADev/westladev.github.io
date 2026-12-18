@@ -31,7 +31,7 @@
       <a class="back-link" href="/pages/blog.html"><i data-icon="back"></i>All writing</a>
       <span class="eyebrow">Notes · Azure</span>
       <h1>Advanced SendGrid tracking</h1>
-      <p class="lede">Send history, resends, and read receipts on top of SendGrid using a SQL mail queue and an Azure Function listener.</p>
+      <p class="lede">How I added send history, resends, and delivery tracking on top of SendGrid with a SQL mail queue and an Azure Function.</p>
       <div class="article-meta">
         <ul class="tags"><li class="tag">SendGrid</li><li class="tag">SQL Server</li><li class="tag">PowerShell</li><li class="tag">Azure Functions</li></ul>
       </div>
@@ -39,17 +39,26 @@
 
     <article class="article">
       <div class="container prose">
-        <p><a href="https://sendgrid.com/" rel="noopener">SendGrid</a> is pretty great. With just a few clicks you can essentially create an SMTP email sending server as a service.</p>
-        <p>As great as that is, my work requirements demanded the need for send history, resending emails, and read receipts. Luckily SendGrid has all of this but doesn't keep the history forever. Further, it isn't in the most usable format for data analytics.</p>
-        <p>Thats where some other really great Azure services come in handy.</p>
+        <p><a href="https://sendgrid.com/" rel="noopener">SendGrid</a> is pretty great. With just a few clicks, you essentially get an SMTP email server as a service.</p>
+        <p>As great as that is, my work requirements called for send history, resending emails, and read receipts. SendGrid has all of this, but it doesn't keep the history forever, and the data isn't in the most usable format for analytics.</p>
+        <p>That's where a few other really great Azure services come in handy.</p>
+
+        <h2>How it works</h2>
+        <ol>
+          <li>A SQL Server database acts as the mail queue. It holds the emails, their send variables, and their attachments.</li>
+          <li>A PowerShell script, run by SQL Agent, sends the queued messages through SendGrid.</li>
+          <li>An Azure Function listens for the events SendGrid fires. Whenever one arrives, it writes it back to a history table in SQL Server.</li>
+        </ol>
+
+        <h2>What I'd add next</h2>
         <ul>
-          <li>First I set up a SQL Server DB as a mail queue. This contains both the emails, their send variables, and attachments.</li>
-          <li>Second I set up a powershell script run by a SQL Agent to send the messages via sendgrid.</li>
-          <li>Third I created an Azure Function as a listener for events that SendGrid fires off. Whenever I get one of these events I write it back to the SQL server in a history table.</li>
-          <li>I'd like to add a UI on top that has single click resending options and even the ability to edit emails waiting in the queue that will send on a future date.</li>
-          <li>It would also be nice to have a toggle switch to hold back and then later release emails to be sent after review by a Business Analyst.</li>
+          <li>A UI on top, with one-click resends and the ability to edit queued emails scheduled for a future date.</li>
+          <li>A toggle to hold emails back for review by a business analyst, then release them.</li>
         </ul>
-        <p>I created this to make troubleshooting emails easier. It ended up becoming one of my most valuable tools. Too often business users would ask why they didn't get some particular email or why someone wasn't CC'd. With this, not only did I now have a complete history, I could get the exact return from the receiving server in the case that the email was actually rejected. This actually led to me adding all sorts of email domain verification to prevent getting rejected by spam filters. But thats another story.</p>
+
+        <h2>Why it was worth it</h2>
+        <p>I built this to make troubleshooting emails easier, and it became one of my most valuable tools. Business users often asked why they didn't get a particular email or why someone wasn't CC'd. With this, I had a complete history, plus the exact response from the receiving server whenever an email was rejected. That led me to add all sorts of email domain verification to avoid getting caught by spam filters. But that's another story.</p>
+
         <div class="article-end">
           <a class="back-link" href="/pages/blog.html"><i data-icon="back"></i>All writing</a>
         </div>

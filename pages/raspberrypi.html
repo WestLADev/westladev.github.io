@@ -31,7 +31,7 @@
       <a class="back-link" href="/pages/blog.html"><i data-icon="back"></i>All writing</a>
       <span class="eyebrow">Review · Jan 2021</span>
       <h1>Raspberry Pi buyer's guide</h1>
-      <p class="lede">My friend asked me to recommend a Raspberry Pi for him to buy, so I wrote a full review and some recommendations.</p>
+      <p class="lede">A friend asked me to recommend a Raspberry Pi, so I wrote up my own experience and a few recommendations at different budgets.</p>
       <div class="article-meta">
         <ul class="tags"><li class="tag">Raspberry Pi</li><li class="tag">Linux</li><li class="tag">PiHole</li></ul>
       </div>
@@ -41,25 +41,26 @@
       <div class="container prose">
         <div class="note">
           <div class="note-title">Heads up</div>
-          <p>Prices and models are as of January 2021.</p>
+          <p>Prices and models are as of January 2021, so check the current options before buying.</p>
         </div>
 
         <h2>My experience</h2>
-        <p>I have the Raspberry Pi 3 B+ (B Plus) with 1.4 GHz 64-bit Quad-Core Processor, 1 GB RAM.</p>
-        <p>I bought it a few years ago as a tinkering kit and it's still going strong. It serves as my home DNS server, an adblocking/tracking firewall (PiHole), Linux test machine, and it runs web API and SQL calls to Azure every minute (Powershell Core with C# libraries and cron) all simultaneously. It sits on my desk next to my router and behind my monitor as a low power device that doing the complex work of a computer without the power consumption of graphics and screens. To make changes I usually SSH from my Macbook terminal. If you must have a full GUI OS you can fire up VNC and use that the way you would RDP in Windows. As a last resort for troubleshooting, I occasionally use the HDMI. Your usage may be as causal as a game emulator (RetroPie) or as serious as a home computer.</p>
-        <figure><img src="/assets/img/pi/image002.jpg" alt="My Raspberry Pi 3 B+ setup" width="468" height="272" loading="lazy"></figure>
+        <p>I have the Raspberry Pi 3 B+, with a 1.4 GHz 64-bit quad-core processor and 1 GB of RAM.</p>
+        <p>I bought it a few years ago as a tinkering kit, and it's still going strong. It's my home DNS server, an ad- and tracker-blocking firewall (Pi-hole), and a Linux test machine, and it makes web API and SQL calls to Azure every minute (PowerShell Core with C# libraries, scheduled with cron), all at the same time. It sits on my desk next to the router, behind my monitor: a low-power device doing the complex work of a computer without the power draw of graphics and screens.</p>
+        <p>To make changes, I usually SSH in from my MacBook's terminal. If you must have a full GUI, you can fire up VNC and use it the way you'd use RDP on Windows. As a last resort for troubleshooting, I occasionally plug in HDMI. Your usage might be as casual as a game emulator (RetroPie) or as serious as a home computer.</p>
+        <figure><img src="/assets/img/pi/image002.jpg" alt="My Raspberry Pi 3 B+ in a clear case" width="468" height="272" loading="lazy"></figure>
 
-        <h2>Purchasing the Raspberry Pi</h2>
-        <p>I personally used Canakit and had good experiences with their kits when I was getting started. See the <a href="https://www.raspberrypi.org/products/" rel="noopener">official product list</a>, or spec out a <a href="https://www.canakit.com/raspberry-pi-4-8gb.html?cid=usd&amp;src=raspberrypi" rel="noopener">custom build of their latest model</a>.</p>
-        <p>I've included a few recommendations along with my rationale, but you should certainly check out all the options and make your own choices.</p>
+        <h2>Buying a Raspberry Pi</h2>
+        <p>I bought from CanaKit and had good experiences with their kits when I was getting started. See the <a href="https://www.raspberrypi.org/products/" rel="noopener">official product list</a>, or spec out a <a href="https://www.canakit.com/raspberry-pi-4-8gb.html?cid=usd&amp;src=raspberrypi" rel="noopener">custom build of the latest model</a> on CanaKit.</p>
+        <p>Here are a few recommendations with my reasoning, but do check out all the options and make your own call.</p>
 
         <h3>Option 1: Cheapest conceivable computer</h3>
         <p><a href="https://www.canakit.com/raspberry-pi-zero.html?src=raspberrypi" rel="noopener">Pi Zero, board only</a> <span class="price">$5</span></p>
         <div class="media-row">
           <figure><img src="/assets/img/pi/image004.jpg" alt="Raspberry Pi Zero board" width="251" height="119" loading="lazy"></figure>
           <div>
-            <p>1GHz processor, 512MB ram and barely any ports to speak of. It doesn't even have onboard network connectivity. It will run stripped down Linux and accomplish the most basic of tasks like being a garage door opener, or the brain for some simple device like a homemade smart alarm clock or homemade surveillance doorbell.</p>
-            <p>It is hilariously cheap for what is capable of, but you will need other things to make this viable like an SD card, a power source, and a lot of know-how.</p>
+            <p>A 1 GHz processor, 512 MB of RAM, and barely any ports to speak of. It doesn't even have onboard networking. It runs stripped-down Linux and handles the most basic tasks, like being a garage door opener or the brain of a simple device such as a homemade smart alarm clock or doorbell camera.</p>
+            <p>It's hilariously cheap for what it can do, but you'll need other things to make it viable: an SD card, a power source, and a lot of know-how.</p>
           </div>
         </div>
 
@@ -69,45 +70,46 @@
           <figure><img src="/assets/img/pi/image006.jpg" alt="Raspberry Pi 3 Model A+ starter kit" loading="lazy"></figure>
           <figure><img src="/assets/img/pi/image008.jpg" alt="Raspberry Pi 3 Model B+ basic kit" loading="lazy"></figure>
         </div>
-        <p>Remember those ridiculously priced Chinese laptops that seemed too good to be true? That is the kind of performance you can expect if you try to use this like an actual computer. It clocks in with 1.4Ghz on a quad core 64bit architecture and somehow puts out 1080p. You're best off using it for headless tasks (no screen) and as with the previous recommendation, it can be challenging if it's your first rodeo with Linux or Raspberry Pi.</p>
-        <p>The A+ model is cheaper, has fewer ports, smaller form factor, and lower power consumption. However, B+ has twice the ram (1GB vs 512MB), an actual ethernet port and power over ethernet capability. My suggested kit (A+) supplies you with heat sinks, power-supply, and an SD card with the OS preloaded. This is enough to start building without buying extras.</p>
-        <p>Don't bother with Pi1 and Pi2, there is almost no cost savings to be had and a huge drop in performance.</p>
+        <p>Remember those ridiculously cheap laptops that seemed too good to be true? That's the kind of performance to expect if you use this like a real computer. It runs a 1.4 GHz 64-bit quad-core processor and somehow outputs 1080p. It's best for headless tasks (no screen), and like the previous option, it can be challenging if it's your first rodeo with Linux or Raspberry Pi.</p>
+        <p>The A+ is cheaper, with fewer ports, a smaller form factor, and lower power consumption. The B+ has twice the RAM (1 GB vs. 512 MB), a real Ethernet port, and Power over Ethernet support. The A+ kit I suggest includes heat sinks, a power supply, and an SD card with the OS preloaded, which is enough to start building without buying extras.</p>
+        <p>Don't bother with the Pi 1 or Pi 2: there's almost no cost savings and a huge drop in performance.</p>
 
         <h3>Option 3: My beginner recommendation</h3>
-        <p><a href="https://www.canakit.com/raspberry-pi-4-custom-kit.html" rel="noopener">Pi 4 2–4GB Custom Kit</a> <span class="price">$67–$87</span></p>
+        <p><a href="https://www.canakit.com/raspberry-pi-4-custom-kit.html" rel="noopener">Pi 4 2–4 GB Custom Kit</a> <span class="price">$67–$87</span></p>
         <figure><img src="/assets/img/pi/image010.jpg" alt="Raspberry Pi 4 custom kit components" width="624" height="161" loading="lazy"></figure>
-        <p>This is my recommendation for anyone new to the world of raspberry Pi. You will have the latest hardware with a respectable 1.5GHz 64-bit quad-core ARMv8 CPU and 2 or 4GB of RAM. You've got USB-C power supply, USB 3 interface, and double HDMI ports. The price is low enough that you won't feel guilty leaving it on the shelf for a few years if you got bored or stuck like me.</p>
-        <p>I recommend the case to prevent dust buildup, heat sinks for longevity of the CPU, a power supply (because random ones you might have may not supply enough), the SD-Card so you have an OS to start with, and a micro-HDMI cable since most people don't have these lying around.</p>
+        <p>This is my recommendation for anyone new to Raspberry Pi. You get the latest hardware, with a respectable 1.5 GHz 64-bit quad-core ARMv8 CPU and 2 or 4 GB of RAM, plus a USB-C power supply, USB 3, and dual HDMI ports. The price is low enough that you won't feel guilty if it sits on a shelf for a few years after you get bored or stuck, like I did.</p>
+        <p>I recommend the case to keep out dust, heat sinks for CPU longevity, a power supply (random ones you have lying around may not supply enough), an SD card so you have an OS to start with, and a micro-HDMI cable, since most people don't already own one.</p>
 
         <h3>Option 4: Entry-level easy mode</h3>
-        <p><a href="https://www.canakit.com/raspberry-pi-4-starter-kit.html" rel="noopener">Pi 4 8GB Starter Kit</a> <span class="price">$120</span></p>
+        <p><a href="https://www.canakit.com/raspberry-pi-4-starter-kit.html" rel="noopener">Pi 4 8 GB Starter Kit</a> <span class="price">$120</span></p>
         <div class="media-row">
           <figure><img src="/assets/img/pi/image012.jpg" alt="Raspberry Pi 4 8GB starter kit" width="249" height="249" loading="lazy"></figure>
           <div>
-            <p>Here you will find no compromises on performance or features. Getting this kit is the right answer if you decide you need a full 8GB of RAM and a doubled SD size. Everything you need is included along with a guide on how to put it all together. You'll expend the minimum amount of time and effort to get started. You also get a better power supply, some convenient storage tools, and a cooling fan. Although the fan seems excessive if you don't plan to overclock the CPU.</p>
+            <p>No compromises on performance or features here. This kit is the right answer if you need a full 8 GB of RAM and double the SD card storage. Everything is included, along with a guide to putting it all together, so you'll spend the least time and effort getting started. You also get a better power supply, some convenient storage tools, and a cooling fan, although the fan seems excessive unless you plan to overclock.</p>
           </div>
         </div>
 
         <h3>Option 5: Money is no object</h3>
-        <p><a href="https://www.canakit.com/raspberry-pi-4-extreme-aluminum-case-kit.html" rel="noopener">Pi 4 8GB EXTREME Kit – Aluminum</a> <span class="price">$150</span> · <a href="https://www.canakit.com/canakit-raspberry-pi-desktop-kit-black.html" rel="noopener">Pi 4 8GB Desktop Kit with Display</a> <span class="price">$220</span></p>
+        <p><a href="https://www.canakit.com/raspberry-pi-4-extreme-aluminum-case-kit.html" rel="noopener">Pi 4 8 GB EXTREME Kit – Aluminum</a> <span class="price">$150</span> · <a href="https://www.canakit.com/canakit-raspberry-pi-desktop-kit-black.html" rel="noopener">Pi 4 8 GB Desktop Kit with Display</a> <span class="price">$220</span></p>
         <div class="gallery contain">
           <figure><img src="/assets/img/pi/image014.jpg" alt="Raspberry Pi 4 aluminum case kit" loading="lazy"></figure>
           <figure><img src="/assets/img/pi/image016.jpg" alt="Raspberry Pi 4 desktop kit with display" loading="lazy"></figure>
         </div>
-        <p>OK big spender, you're diving head first into this hobby. This will likely be in daily use as a second computer or a media hub for your external hard drives. You will get all the perks of the Starter Kit plus, <strong>either</strong>:</p>
+        <p>OK, big spender, you're diving headfirst into this hobby. This will likely see daily use as a second computer or a media hub for your external hard drives. You get all the perks of the Starter Kit, plus <strong>either</strong>:</p>
         <ul>
-          <li>An aluminum case that uses the entire chassis as a heat sink (no need for fans)</li>
-          <li>An extra mini hdmi cable for your second screen</li>
-          <li>An on off switch (normally you'd have to issue the command through the OS)</li>
-          <li>Top brand, extra resilient, large memory card</li>
+          <li>An aluminum case that uses the whole chassis as a heat sink (no fan needed)</li>
+          <li>An extra micro-HDMI cable for a second screen</li>
+          <li>An on/off switch (normally you'd shut down through the OS)</li>
+          <li>A top-brand, extra-resilient, large memory card</li>
         </ul>
         <p><strong>or</strong>:</p>
         <ul>
-          <li>A touch screen, chip case combo that the pi will be embedded into</li>
-          <li>An on off switch (normally you'd have to issue the command through the OS)</li>
+          <li>A touchscreen and case combo that the Pi is embedded into</li>
+          <li>An on/off switch</li>
           <li>A Pi keyboard and mouse</li>
         </ul>
-        <p>But why stop there? Buy an attachable <a href="https://www.raspberrypi.org/products/raspberry-pi-high-quality-camera/" rel="noopener">12.3MP camera with interchangeable lenses</a>! Get a <a href="https://www.raspberrypi.org/products/raspberry-pi-tv-hat/" rel="noopener">TV Tuner</a> to pipe in the local stations. Or you know, just go ahead and <a href="https://pcpartpicker.com/" rel="noopener">build a full-on desktop</a>. Money is no object, right?</p>
+        <p>But why stop there? Add a <a href="https://www.raspberrypi.org/products/raspberry-pi-high-quality-camera/" rel="noopener">12.3 MP camera with interchangeable lenses</a>! Get a <a href="https://www.raspberrypi.org/products/raspberry-pi-tv-hat/" rel="noopener">TV tuner</a> to pipe in the local stations. Or, you know, just go ahead and <a href="https://pcpartpicker.com/" rel="noopener">build a full-on desktop</a>. Money is no object, right?</p>
+
         <div class="article-end">
           <a class="back-link" href="/pages/blog.html"><i data-icon="back"></i>All writing</a>
         </div>
